@@ -22,6 +22,14 @@ Suneel Vallu, Kaushlesh Singh Shakya and Neha Sharma
 
 Across five random seeds, Automatic Sampling Optimization reduced PatchCore’s memory bank by **54.3%** and cut scoring time from **91.8 to 43.6 ms per image**. Image-level AUROC was 64.7% with ASO and 65.5% with standard PatchCore.
 
+## Cloud certifications
+
+| Certification | Issued | Valid through |
+| --- | --- | --- |
+| AWS Certified Solutions Architect – Associate | Nov 2026 | Nov 2029 |
+| AWS Certified Cloud Practitioner | Nov 2026 | Nov 2029 |
+| Oracle Cloud Infrastructure Certified Architect Associate | 20 Oct 2026 | 20 Oct 2028 |
+
 ## Featured project
 
 ### [Car sensor risk prediction](https://github.com/suneel114/AI-Car-Sensor-Prediction)
