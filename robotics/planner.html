@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warehouse route planner · Suneel Vallu</title>
+<style>
+*{box-sizing:border-box}body{background:#081323;color:#edf5ff;font:16px/1.5 system-ui;margin:0}main{max-width:800px;margin:5vh auto;padding:18px}h1{font-size:clamp(24px,5vw,40px);margin:.2em 0}small{letter-spacing:.15em;color:#69e0cf}p{color:#b5c9df}nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}button{font:inherit;color:inherit;background:#162940;border:1px solid #38526c;border-radius:7px;padding:.4em .7em;cursor:pointer}button[aria-pressed=true]{background:#78ecda;color:#102039}button:focus-visible{outline:3px solid #ffda80;z-index:2}#map{display:grid;grid-template-columns:repeat(14,1fr);gap:3px}#map button{aspect-ratio:1;padding:0;min-width:0;font-weight:bold;font-size:clamp(11px,3vw,20px);border-radius:4px}.rack{background:#536e90}.route{background:#245b66;color:#79ffe0}.start{background:#67ead0;color:#081323}.goal{background:#ffd080;color:#081323}output{display:block;margin:1em 0;color:#86eedd;font-weight:600}footer{color:#a5bad2;font-size:14px}#map button:hover{border-color:white}
+</style>
+<main><small>ROBOTICS / A* SEARCH</small><h1>Warehouse route planner</h1>
+<p>Move the robot from S to G. Choose a tool, then tap a cell to edit the floor plan. The route updates after every change.</p>
+<nav aria-label="Edit map"><button data-tool="rack" aria-pressed="true">Toggle shelf</button><button data-tool="start" aria-pressed="false">Move start</button><button data-tool="goal" aria-pressed="false">Move goal</button><button id="clear">Clear shelves</button><button id="reset">Reset</button></nav>
+<div id="map" role="group" aria-label="Warehouse floor"></div><output aria-live="polite"></output>
+<footer>Each move costs one step. The robot travels horizontally or vertically. Blue blocks are shelves. Dots mark a shortest route.</footer></main>
+<script>
+const width=14,height=9, size=width*height;
+const board=document.querySelector('#map'), tools=document.querySelectorAll('[data-tool]');
+let start,goal,shelves,tool='rack';
+function distance(a,b){
+  return Math.abs(a%width-b%width)+Math.abs(Math.floor(a/width)-Math.floor(b/width));
+}
+function plan(from,to,blocked){
+  const open=new Set([from]),cost=new Map([[from,0]]),parent=new Map();
+  const score=i=>cost.get(i)+distance(i,to);
+  let expanded=0;
+  while(open.size){
+    let current;
+    for(const i of open){
+      if(current===undefined || score(i)<score(current) ||
+         (score(i)===score(current) && distance(i,to)<distance(current,to))) current=i;
+    }
+    open.delete(current);
+    expanded++;
+    if(current===to){
+      const path=[to];
+      while(current!==from){current=parent.get(current);path.push(current)}
+      return {path:path.reverse(),expanded};
+    }
+    for(const n of [current+1,current+width,current-1,current-width]){
+      if(n<0 || n>=size || distance(n,current)!==1 || blocked.has(n))continue;
+      const next=cost.get(current)+1;
+      if(next>=(cost.get(n)??Infinity))continue;
+      cost.set(n,next);parent.set(n,current);open.add(n);
+    }
+  }
+  return {path:[],expanded};
+}
+function render(){
+  const {path,expanded}=plan(start,goal,shelves),route=new Set(path);
+  [...board.children].forEach((cell,i)=>{
+    const type=i===start?'start':i===goal?'goal':shelves.has(i)?'rack':route.has(i)?'route':'empty';
+    cell.className=type;
+    cell.textContent=({start:'S',goal:'G',route:'•'})[type]||'';
+    cell.setAttribute('aria-label','Row '+(1+Math.floor(i/width))+', column '+(1+i%width)+', '+type);
+  });
+  document.querySelector('output').textContent=(path.length?(path.length-1)+(path.length===2?' step':' steps'):'No route available')+' · '+expanded+' cells explored';
+}
+function edit(i){
+  if(i===start||i===goal)return;
+  if(tool==='rack'){
+    if(shelves.has(i))shelves.delete(i);else shelves.add(i);
+  }else{
+    shelves.delete(i);
+    if(tool==='start')start=i;else goal=i;
+  }
+  render();
+}
+function select(mode){
+  tool=mode;
+  tools.forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===mode));
+}
+function reset(){
+  start=width*4;goal=start+width-1;shelves=new Set();
+  for(let y=0;y<height;y++){
+    for(const x of [3,7,10])if(x===7?y>=2:y<7)shelves.add(y*width+x);
+  }
+  select('rack');render();
+}
+for(let i=0;i<size;i++){
+  const cell=document.createElement('button');
+  cell.onclick=()=>edit(i);board.append(cell);
+}
+tools.forEach(b=>b.onclick=()=>select(b.dataset.tool));
+document.querySelector('#clear').onclick=()=>{shelves.clear();render()};
+document.querySelector('#reset').onclick=reset;
+reset();
+</script></html>
