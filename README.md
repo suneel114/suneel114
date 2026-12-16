@@ -24,10 +24,10 @@ Across five random seeds, Automatic Sampling Optimization reduced PatchCore’s 
 
 ## Cloud certifications
 
-| Certification | Issued | Valid through |
+| Certification | Exam or award date | Valid through |
 | --- | --- | --- |
-| AWS Certified Solutions Architect – Associate | Nov 2026 | Nov 2029 |
-| AWS Certified Cloud Practitioner | Nov 2026 | Nov 2029 |
+| AWS Certified Solutions Architect – Associate (SAA-C03) | 8 Nov 2026 | Nov 2029 |
+| AWS Certified Cloud Practitioner (CLF-C02) | 9 Nov 2026 | Nov 2029 |
 | Oracle Cloud Infrastructure Certified Architect Associate | 20 Oct 2026 | 20 Oct 2028 |
 
 ## Featured project
