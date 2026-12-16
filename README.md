@@ -4,6 +4,24 @@
 
 I studied mechanical engineering and now work with machine learning and computer vision. I’m interested in how models interpret sensor readings and images, and how to tell when a prediction needs human review.
 
+## Research papers
+
+### Confidence-Calibrated and Explainable Decision-Support System for Pneumonia Detection from Chest X-Ray Images
+
+**Published online · ASSIC 2026** · [IEEE Xplore proceedings](https://ieeexplore.ieee.org/xpl/conhome/11716742/proceeding) · [Conference program, p. 20](https://assic.info/assic2026/assets/images/ASSIC%202026%20schedule%201.1.pdf#page=20)
+
+Suneel Vallu, Kriti Gupta, Charanjit Singh and Samuel Tensingh
+
+We studied how reliably a deep learning model classifies chest X-rays. We calibrated the model’s confidence scores and examined which image regions influenced its predictions.
+
+### Resource-Efficient Industrial Anomaly Detection: A Repeated-Run Evaluation of ASO PatchCore on MVTec AD 2
+
+**Accepted for presentation · WcAISR 2027** · World Conference on Autonomous Intelligent Systems & Robotics
+
+Suneel Vallu, Kaushlesh Singh Shakya and Neha Sharma
+
+Across five random seeds, Automatic Sampling Optimization reduced PatchCore’s memory bank by **54.3%** and cut scoring time from **91.8 to 43.6 ms per image**. Image-level AUROC was 64.7% with ASO and 65.5% with standard PatchCore.
+
 ## Featured project
 
 ### [Car sensor risk prediction](https://github.com/suneel114/AI-Car-Sensor-Prediction)
