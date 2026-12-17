@@ -4,7 +4,7 @@
 
 My background in mechanical engineering shapes the questions I explore in AI. How quickly can a model flag a defect on a production line? How can a mobile robot find a new route when an aisle closes?
 
-I’m looking for internships and entry-level roles in **machine learning and computer vision**. I’m also interested in **robotics**, especially perception and navigation. I’m open to opportunities in Hyderabad and remote work.
+I’m looking for internships and entry-level roles in **machine learning and computer vision**. I’m also interested in **robotics**, especially perception and navigation. For on-site or hybrid roles, I’m looking exclusively in **South India**, preferably Hyderabad, Visakhapatnam, Bengaluru or Chennai. I’m also open to fully remote work.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Suneel%20Vallu-1264A3?style=flat-square)](https://www.linkedin.com/in/suneel-vallu-47662b212/) [![Email](https://img.shields.io/badge/Email-Contact%20me-14685F?style=flat-square)](mailto:sunilvallu114@gmail.com)
 
